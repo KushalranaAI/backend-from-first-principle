@@ -117,7 +117,7 @@ function Setup({ onDone }: { onDone: () => void }) {
       )}
 
       <div className="tutor-setup-actions">
-        <button type="submit" className="btn is-primary" disabled={!isConfigured(draft) || state.busy}>
+        <button type="submit" className="btn primary is-primary" disabled={!isConfigured(draft) || state.busy}>
           {state.busy ? "Checking…" : "Connect and test"}
         </button>
         {configured && (
@@ -125,7 +125,7 @@ function Setup({ onDone }: { onDone: () => void }) {
             <button type="button" className="btn" onClick={onDone}>
               Cancel
             </button>
-            <button type="button" className="btn is-quiet" onClick={() => void useAi.getState().clear()}>
+            <button type="button" className="btn ghost is-quiet" onClick={() => void useAi.getState().clear()}>
               Remove key
             </button>
           </>

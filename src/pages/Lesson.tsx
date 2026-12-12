@@ -10,6 +10,7 @@ import { useChat, useChatSource } from "../chat/store";
 import { Markdown, scrollToId } from "../components/Markdown";
 import { Relate } from "../components/Relate";
 import { Flow, SceneView } from "../components/Scene";
+import { cuesFromMarkdown } from "../design/world.js";
 
 export function Lesson() {
   const { slug = "" } = useParams();
@@ -45,6 +46,8 @@ export function Lesson() {
 
   // The text cut at its headings, so each animation can sit at the end of the section it explains.
   const parts = useMemo(() => (data ? sections(data.body) : []), [data]);
+  // What the recall card at the end checks against: the lesson's own Check yourself answers and its headings.
+  const recall = useMemo(() => cuesFromMarkdown(data?.body ?? ""), [data]);
 
   useChatSource(
     "lesson",
@@ -127,6 +130,8 @@ export function Lesson() {
             </ul>
           </header>
 
+          <kr-guide className="kr-announce" name="pip" say="Read this one so you can explain it. At the end I'll ask you to tell it back to me, before you see the key points." />
+
           {!data ? (
             <p className="muted">Loading…</p>
           ) : (
@@ -146,6 +151,10 @@ export function Lesson() {
                 {data.scenes.filter((s) => s.after === part.id).map((s) => <SceneView key={`${slug}:${s.title}`} scene={s} />)}
               </div>
             ))
+          )}
+
+          {data && (
+            <kr-recall world="backend" lesson-id={slug} title={lesson.title} href={`#/${slug}`} cues={JSON.stringify(recall.cues)} qa={JSON.stringify(recall.qa)} />
           )}
 
           <label className={`done${done[slug] ? " is-on" : ""}`}>

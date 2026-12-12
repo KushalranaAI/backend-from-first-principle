@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import type { BoxesData, FlowData, Kind, Scene } from "../extras";
+import { characterSvg } from "../design/world.js";
 
 const STEP_MS = 2800;
+/** Req, the request: the thing that travels between the actors. */
+const REQ = { __html: characterSvg("req", { mini: true, size: 22 }) };
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type Caption = { who?: ReactNode; label: string; note: string; kind: Kind; link?: string };
@@ -89,18 +92,27 @@ function Player(props: {
 
       {props.stage(i)}
 
-      <div className="flow-caption" key={i} aria-live={playing ? "off" : "polite"}>
-        <p className={`flow-label is-${cap.kind}`}>
-          {cap.who && <span className="flow-who">{cap.who}</span>}
-          <code>{cap.label}</code>
-        </p>
-        {cap.note && <p className="flow-note">{cap.note}</p>}
-        {cap.link && (
-          <Link className="flow-link" to={`/${cap.link}`}>
-            Open this lesson <ArrowRight size={14} />
-          </Link>
-        )}
-      </div>
+      <kr-guide
+        className="kr-host flow-caption"
+        name="req"
+        size={56}
+        mood={cap.kind === "err" ? "oops" : cap.kind === "res" ? "happy" : "idle"}
+        tone={cap.kind === "err" ? "bad" : cap.kind === "res" ? "good" : undefined}
+        aria-live={playing ? "off" : "polite"}
+      >
+        <div className="flow-say" key={i}>
+          <p className={`flow-label is-${cap.kind}`}>
+            {cap.who && <span className="flow-who">{cap.who}</span>}
+            <code>{cap.label}</code>
+          </p>
+          {cap.note && <p className="flow-note">{cap.note}</p>}
+          {cap.link && (
+            <Link className="flow-link" to={`/${cap.link}`}>
+              Open this lesson <ArrowRight size={14} />
+            </Link>
+          )}
+        </div>
+      </kr-guide>
 
       <ol className="flow-steps" aria-label="Steps">
         {Array.from({ length: n }, (_, k) => {
@@ -161,8 +173,9 @@ function FlowStage({ data, i }: { data: FlowData; i: number }) {
           )}
           <span
             key={`dot${i}`}
-            className={`flow-dot is-${kind}${from === to ? " is-self" : ""}`}
+            className={`flow-dot kr-packet is-${kind}${kind === "err" ? " bad" : ""}${from === to ? " is-self" : ""}`}
             style={{ "--from": `${center(from)}%`, "--to": `${center(to)}%` } as CSSProperties}
+            dangerouslySetInnerHTML={REQ}
           />
         </div>
       </div>

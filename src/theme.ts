@@ -14,10 +14,12 @@ function stored(): Theme | null {
   }
 }
 
-/** Follows the system until the learner picks a theme; the choice is remembered in this browser. */
+/**
+ * Follows the system until the learner picks a theme; the choice is remembered in this browser.
+ * The shared tokens (design/tokens.css) switch on <html data-theme>, so it is always set to an explicit value.
+ */
 export function applyStoredTheme() {
-  const t = stored();
-  if (t) document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.theme = stored() ?? system();
 }
 
 export function useTheme(): [Theme, () => void] {
@@ -31,9 +33,12 @@ export function useTheme(): [Theme, () => void] {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
   const toggle = useCallback(() => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(KEY, next);
     } catch {

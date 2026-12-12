@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Menu, Moon, Search as SearchIcon, Sparkles, Sun } from "lucide-react";
-import { bySlug } from "./course";
+import { LESSONS, bySlug } from "./course";
+import { useDone } from "./progress";
 import { useChat } from "./chat/store";
 import { useTheme } from "./theme";
 import { Home } from "./pages/Home";
@@ -19,6 +20,8 @@ export function App() {
   const { pathname } = useLocation();
   const entry = bySlug.get(pathname.slice(1));
   const bar = useRef<HTMLDivElement>(null);
+  const [done] = useDone();
+  const next = LESSONS.find((l) => !done[l.slug]);
 
   // Ctrl/⌘+K or "/" opens search; Ctrl/⌘+J opens the tutor.
   useEffect(() => {
@@ -73,6 +76,14 @@ export function App() {
               <b>Overview</b>
             )}
           </p>
+          <kr-roadmaps
+            current="backend"
+            done={LESSONS.filter((l) => done[l.slug]).length}
+            total={LESSONS.length}
+            resume-href={next ? `#/${next.slug}` : undefined}
+            resume-label={next ? `Lesson ${next.num}: ${next.title}` : undefined}
+          />
+          <kr-lantern world="backend" />
           <button type="button" className="icon-btn bar-search" onClick={() => setSearching(true)} aria-label="Search">
             <SearchIcon size={18} />
           </button>

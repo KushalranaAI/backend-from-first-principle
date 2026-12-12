@@ -1,29 +1,24 @@
 /* Backend from first principles.
-   Warm paper, one rust accent, a teal for "responses". Calm, but an application: outline on the left,
-   lesson in the middle, tutor on the right. Layout adapts with container queries, so it also reflows
+   Colours, type and shape come from design/tokens.css (the Lantern design system, shared by every Learn in Public
+   roadmap); design/lantern.css, loaded last, gives the shared class names their shape. An application: outline on
+   the left, lesson in the middle, tutor on the right. Layout adapts with container queries, so it also reflows
    when the tutor panel opens. */
+@import "./design/tokens.css";
 
 :root {
-  color-scheme: light dark;
+  /* this app's own colour names, as aliases of the shared tokens */
+  --surface: var(--panel);
+  --sunken: var(--panel-2);
+  --rule: var(--line);
+  --rule-strong: var(--line-2);
+  --res: var(--good);
+  --res-soft: color-mix(in srgb, var(--good) 14%, transparent);
+  --err: var(--bad);
+  --err-soft: color-mix(in srgb, var(--bad) 14%, transparent);
 
-  --bg: light-dark(#f7f5f0, #131312);
-  --surface: light-dark(#fdfcfa, #1a1918);
-  --sunken: light-dark(#efece5, #0e0e0d);
-  --text: light-dark(#1f1d1a, #e9e6df);
-  --muted: light-dark(#6b665d, #9c978d);
-  --rule: light-dark(#e2ded5, #2c2a26);
-  --rule-strong: light-dark(#cfc9bd, #3d3a34);
-
-  --accent: light-dark(#bb4513, #f08c60);
-  --accent-soft: light-dark(#f7e4d8, #33221a);
-  --on-accent: light-dark(#ffffff, #1a1009);
-  --res: light-dark(#0f766e, #5cc5b7);
-  --res-soft: light-dark(#dcefec, #15302d);
-  --err: light-dark(#b42318, #f4877c);
-  --err-soft: light-dark(#fbe4e1, #36201d);
-
-  --display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Inter and JetBrains Mono are not installed here, so reading text stays Geist */
+  --font: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: var(--font);
   --mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --side-w: 17.5rem;
@@ -31,11 +26,7 @@
   --bar-h: 3.5rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --radius: 10px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 1.25rem); }
@@ -99,7 +90,7 @@ button.link:hover { text-decoration-color: var(--accent); }
 .page { flex: 1; container: page / inline-size; animation: page-in 0.3s var(--ease); }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
 
-.bar {
+header.bar { /* `header`: lantern.css has a `.bar` (meter track) rule that would otherwise repaint the top bar */
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; gap: 0.35rem;
   height: var(--bar-h); padding: 0 var(--gutter);
@@ -138,8 +129,8 @@ button.link:hover { text-decoration-color: var(--accent); }
 .side-head { display: flex; align-items: center; justify-content: space-between; height: var(--bar-h); padding: 0 0.6rem 0 1rem; flex: none; }
 .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); }
-.brand b { display: block; font: 600 0.9375rem/1.15 var(--sans); letter-spacing: -0.01em; }
-.brand small { display: block; font-size: 0.75rem; line-height: 1.2; color: var(--muted); }
+.brand b { display: block; font: 650 1rem/1.15 var(--display); letter-spacing: -0.01em; }
+.brand small { display: block; font: 400 0.75rem/1.2 var(--sans); color: var(--muted); }
 .side-close { display: none; }
 
 .side-search {
@@ -207,7 +198,7 @@ button.link:hover { text-decoration-color: var(--accent); }
 .prose { font-size: 1.0625rem; line-height: 1.7; }
 .prose.lead { font-size: 1.1875rem; line-height: 1.6; }
 .prose > * + * { margin-top: 1.1em; }
-.prose h2 { font: 600 1.5rem/1.25 var(--sans); letter-spacing: -0.015em; margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--rule); }
+.prose h2 { font: 600 1.5rem/1.25 var(--display); letter-spacing: -0.015em; margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--rule); }
 .prose h3 { font: 600 1.125rem/1.3 var(--sans); letter-spacing: -0.01em; margin-top: 2em; }
 .prose h2 + *, .prose h3 + * { margin-top: 0.7em; }
 .prose ul, .prose ol { padding-left: 1.35em; }
@@ -302,7 +293,9 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 @keyframes seg-in { from { opacity: 0; } }
 .flow-stop { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--bg); border: 2px solid var(--rule-strong); transition: border-color 0.3s; }
 .flow-stop.is-on { border-color: var(--text); }
-.flow-dot { position: absolute; top: 50%; left: var(--to); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 22%, transparent); animation: travel 0.8s var(--ease) both; }
+/* the thing that travels is Req (design/characters.js); the halo keeps the request / response / error colour */
+.flow-dot { position: absolute; top: 50%; left: var(--to); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: color-mix(in srgb, currentColor 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 24%, transparent); animation: travel 0.8s var(--ease) both; }
+.flow-dot svg { display: block; }
 .flow-dot.is-self { animation: pulse 0.9s var(--ease) both; }
 @keyframes travel { from { left: var(--from); } to { left: var(--to); } }
 @keyframes pulse { 0% { transform: scale(0.4); opacity: 0; } 55% { transform: scale(1.45); opacity: 1; } 100% { transform: scale(1); } }
@@ -310,7 +303,10 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 .is-res { color: var(--res); }
 .is-err { color: var(--err); }
 
-.flow-caption { min-height: 6.2rem; margin-top: 0.4rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--bg); animation: caption-in 0.35s var(--ease); }
+/* Req says what just happened (<kr-guide>), so the bubble is the box */
+.flow .flow-caption { margin: 0.4rem 0 0; }
+.flow-caption::part(bubble) { flex: 1; min-height: 5.6rem; margin-bottom: 8px; }
+.flow-say { animation: caption-in 0.35s var(--ease); }
 @keyframes caption-in { from { opacity: 0; transform: translateY(4px); } }
 .flow-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
 .flow-who { display: inline-flex; align-items: center; gap: 0.3rem; font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.03em; text-transform: uppercase; }
@@ -366,6 +362,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 
 /* ---------- home ---------- */
 .home { max-width: 74rem; margin: 0 auto; padding: 3rem var(--gutter) 0; }
+.home kr-world { margin: 3.5rem 0 0; }
 .hero { display: grid; gap: 2rem; align-items: center; }
 @container page (min-width: 62rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: 3.5rem; } }
 .home h1 { font-size: clamp(2.5rem, 7.5cqi, 4.25rem); line-height: 1.02; margin: 0.9rem 0 1.1rem; }

@@ -7,6 +7,7 @@ import { useDone } from "../progress";
 import { useChat, useChatSource } from "../chat/store";
 import { Flow } from "../components/Scene";
 import { Ring } from "../components/Sidebar";
+import type { Place } from "../design/world.js";
 
 const readingHours = Math.round(LESSONS.reduce((s, l) => s + readMinutes(l), 0) / 60);
 
@@ -33,6 +34,16 @@ export function Home() {
   const [done] = useDone();
   const count = LESSONS.filter((l) => done[l.slug]).length;
   const next = LESSONS.find((l) => !done[l.slug]) ?? LESSONS[0];
+  const todo = count < LESSONS.length ? next : undefined;
+  // the world map: one stop per part, lit as its lessons are finished
+  const places: Place[] = PARTS.map((p, i) => ({
+    id: p.title,
+    num: i, // parts count from 0 everywhere else in this app
+    title: p.title,
+    href: `#/${(p.lessons.find((l) => !done[l.slug]) ?? p.lessons[0]).slug}`,
+    done: p.lessons.filter((l) => done[l.slug]).length,
+    total: p.lessons.length,
+  }));
 
   useEffect(() => {
     document.title = "Backend from first principles";
@@ -64,7 +75,7 @@ export function Home() {
             run in production.
           </p>
           <div className="hero-actions">
-            <Link className="btn is-primary is-large" to={`/${next.slug}`}>
+            <Link className="btn primary is-primary is-large" to={`/${next.slug}`}>
               {count ? `Continue: ${next.title}` : "Start the course"}
               <ArrowRight size={17} />
             </Link>
@@ -85,6 +96,14 @@ export function Home() {
         </div>
         <Flow data={COURSE_FLOW} heading="The whole course in one request" />
       </section>
+
+      <kr-world
+        current="backend"
+        ref={(el: (HTMLElement & { places: Place[] }) | null) => void (el && (el.places = places))}
+        here={todo?.part}
+        resume-href={todo ? `#/${todo.slug}` : undefined}
+        resume-label={todo ? `Lesson ${todo.num}: ${todo.title}` : undefined}
+      />
 
       <section className="method" aria-labelledby="method-title">
         <p className="eyebrow">How every lesson works</p>
