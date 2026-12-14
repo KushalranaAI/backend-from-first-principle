@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import type { BoxesData, FlowData, Kind, Scene } from "../extras";
@@ -142,9 +142,26 @@ function FlowStage({ data, i }: { data: FlowData; i: number }) {
   const stage = useRef<HTMLDivElement>(null);
   const [from, to, , , kind = "req"] = data.steps[i];
   const center = (k: number) => ((k + 0.5) / data.actors.length) * 100;
-  // Each column is at least as wide as its longest word, so names never break mid-word; narrow screens scroll the stage.
+  // Each column is at least as wide as its longest word, so names never break mid-word.
   const longest = Math.max(...data.actors.flatMap((a) => a.split(" ").map((w) => w.length)));
-  const col = `${(longest * 0.47 + 1.3).toFixed(2)}rem`;
+  const colRem = longest * 0.47 + 1.3;
+  const col = `${colRem.toFixed(2)}rem`;
+
+  // When the actors cannot sit side by side at that width (a phone), they stack and the message travels down instead.
+  const [stacked, setStacked] = useState(false);
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el || typeof ResizeObserver !== "function") return;
+    const need = data.actors.length * colRem * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const check = () => setStacked(el.clientWidth < need);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [data.actors.length, colRem]);
+  /** A place along the line of actors: across when side by side, down when stacked. */
+  const at = (p: number, len?: number): CSSProperties =>
+    stacked ? { top: `${p}%`, height: len === undefined ? undefined : `${len}%` } : { left: `${p}%`, width: len === undefined ? undefined : `${len}%` };
 
   // On a narrow screen, keep the actor receiving the message in view (scrolls the stage only, never the page).
   useEffect(() => {
@@ -155,7 +172,7 @@ function FlowStage({ data, i }: { data: FlowData; i: number }) {
 
   return (
     <div className="flow-stage" ref={stage}>
-      <div className="flow-inner" style={{ "--n": data.actors.length, "--col": col } as CSSProperties}>
+      <div className={`flow-inner${stacked ? " is-stacked" : ""}`} style={{ "--n": data.actors.length, "--col": col } as CSSProperties}>
         <ol className="flow-actors">
           {data.actors.map((a, k) => (
             <li key={a} className={k === to ? "is-to" : k === from ? "is-from" : undefined}>
@@ -164,12 +181,12 @@ function FlowStage({ data, i }: { data: FlowData; i: number }) {
           ))}
         </ol>
         <div className="flow-lane" aria-hidden="true">
-          <span className="flow-track" style={{ left: `${center(0)}%`, right: `${100 - center(data.actors.length - 1)}%` }} />
+          <span className="flow-track" style={at(center(0), center(data.actors.length - 1) - center(0))} />
           {data.actors.map((a, k) => (
-            <span key={a} className={`flow-stop${k === to || k === from ? " is-on" : ""}`} style={{ left: `${center(k)}%` }} />
+            <span key={a} className={`flow-stop${k === to || k === from ? " is-on" : ""}`} style={at(center(k))} />
           ))}
           {from !== to && (
-            <span key={`seg${i}`} className={`flow-seg is-${kind}`} style={{ left: `${center(Math.min(from, to))}%`, width: `${Math.abs(center(to) - center(from))}%` }} />
+            <span key={`seg${i}`} className={`flow-seg is-${kind}`} style={at(center(Math.min(from, to)), Math.abs(center(to) - center(from)))} />
           )}
           <span
             key={`dot${i}`}

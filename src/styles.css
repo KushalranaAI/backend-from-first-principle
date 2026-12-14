@@ -298,6 +298,17 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 .flow-dot svg { display: block; }
 .flow-dot.is-self { animation: pulse 0.9s var(--ease) both; }
 @keyframes travel { from { left: var(--from); } to { left: var(--to); } }
+/* stacked (FlowStage sets it when the actors do not fit side by side): actors in a column, the line runs down the left */
+.flow-inner.is-stacked { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); min-width: 0; }
+.is-stacked .flow-actors { grid-area: 1 / 2; grid-template-columns: none; grid-auto-rows: 1fr; }
+.is-stacked .flow-actors li { padding: 0.2rem 0; }
+.is-stacked .flow-actors span { min-height: 2.4rem; }
+.is-stacked .flow-lane { grid-area: 1 / 1; height: auto; }
+.is-stacked .flow-track, .is-stacked .flow-seg { left: 50%; width: 2px; margin: 0 0 0 -1px; transform-origin: top; }
+.is-stacked .flow-stop { left: 50%; }
+.is-stacked .flow-dot { left: 50%; top: var(--to); }
+.is-stacked .flow-dot:not(.is-self) { animation-name: travel-y; }
+@keyframes travel-y { from { top: var(--from); } to { top: var(--to); } }
 @keyframes pulse { 0% { transform: scale(0.4); opacity: 0; } 55% { transform: scale(1.45); opacity: 1; } 100% { transform: scale(1); } }
 .is-req { color: var(--accent); }
 .is-res { color: var(--res); }
@@ -480,6 +491,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 .search li[aria-selected="true"] button { background: var(--accent-soft); }
 .search small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8125rem; margin-top: 0.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search .empty { padding: 0.55rem 0.75rem; }
+.search-close { display: none; }
 .search .hint { padding: 0.6rem 1.15rem; border-top: 1px solid var(--rule); font-size: 0.75rem; color: var(--muted); }
 
 /* ---------- responsive shell ---------- */
@@ -501,8 +513,11 @@ details > :not(summary) { margin: 0.8rem 1rem; }
   .crumb span { display: none; }
 }
 @media (max-width: 30rem) {
+  /* seven controls and the lesson name on one row: no gaps, 40px targets */
+  header.bar { gap: 0; }
+  .bar .icon-btn { width: 2.5rem; height: 2.5rem; }
   .bar .ask span { display: none; }
-  .bar .ask { width: 2.25rem; padding: 0; }
+  .bar .ask { width: 2.5rem; height: 2.5rem; padding: 0; }
   .lesson-layout { padding-top: 1.75rem; }
   .home { padding-top: 1.75rem; }
   .prose { font-size: 1rem; }
@@ -514,6 +529,33 @@ details > :not(summary) { margin: 0.8rem 1rem; }
   .pager .next { grid-column: 1; }
   .method, .path { margin-top: 3.5rem; }
   .hero-actions .btn { flex: 1 1 100%; }
+}
+
+/* Touch: everything you tap is at least 40px, and inputs are 16px so iOS does not zoom the page on focus. */
+@media (pointer: coarse) {
+  .btn, .side-search, .seg label, .sel-ask { height: 2.5rem; }
+  .send { width: 2.5rem; height: 2.5rem; }
+  .side nav a, .check, .flow-link, .brand { min-height: 2.5rem; }
+  kr-roadmaps::part(button), kr-lantern::part(button) { min-width: 2.5rem; height: 2.5rem; justify-content: center; }
+  .field input, .tutor-input textarea { font-size: 1rem; }
+  .flow-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); }
+  .flow-steps li { max-width: none; }
+  .flow-steps button { height: 2.5rem; }
+  /* the copy and explain buttons get a row of their own under the code instead of covering its first line */
+  .code-actions { position: static; justify-content: flex-end; padding: 0 0.4rem 0.4rem; }
+  .code-actions button { height: 2.5rem; padding: 0 0.75rem; }
+  .code pre { padding-bottom: 0.5rem; }
+  .credit { height: 2.75rem; }
+  .credit-links a { width: 2.5rem; height: 2.5rem; }
+  .credit-text a { display: inline-block; line-height: 2.5rem; }
+  @media (max-width: 56rem) { .credit-ref { display: none; } } /* the wider links leave no room for it on a tablet */
+  .search .hint, .side-search kbd { display: none; } /* keyboard keys: no use here */
+  .search-close { display: flex; width: calc(100% - 0.8rem); margin: 0.4rem; }
+}
+/* On a phone the credit ends the page instead of sitting over it. */
+@media (pointer: coarse) and (max-width: 30rem) {
+  .credit { position: static; flex-direction: column; justify-content: center; gap: 0; height: auto; }
+  .credit-text { flex: none; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

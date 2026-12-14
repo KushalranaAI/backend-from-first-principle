@@ -91,6 +91,9 @@ export function Search({ onClose }: { onClose: () => void }) {
         <p className="hint">
           <kbd>↑</kbd> <kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close
         </p>
+        <button type="button" className="btn search-close" onClick={onClose}>
+          Close
+        </button>
       </div>
     </div>
   );
