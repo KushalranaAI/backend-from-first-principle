@@ -1,18 +1,18 @@
-# Backend from first principles
+# Kuna Learn · Backend
 
 [![CI](https://github.com/KushalranaAI/backend-from-first-principle/actions/workflows/ci.yml/badge.svg)](https://github.com/KushalranaAI/backend-from-first-principle/actions/workflows/ci.yml)
 
-**[Open the hosted copy →](https://kushalranaai.github.io/backend-from-first-principle/)** (the AI tutor works there too: paste your own key in the panel.)
+**[Open the hosted copy →](https://kushalranaai.github.io/backend-from-first-principle/)** (Ask AI works there too: paste your own key in the panel.)
 
-Part of **[Learn in Public](https://kushalranaai.github.io/learn-in-public/)**: free, connected roadmaps from your first class to production AI systems.
+Part of **[Kuna Learn](https://kushalranaai.github.io/kuna-learn/)**: free, connected paths from your first class to production AI systems.
 
-A self-paced course in how servers actually work, as a web app. 28 lessons take you from one HTTP request to a
+A self-paced path in how servers work, as a web app. 28 lessons take you from one HTTP request to a
 tested, documented service running in a container. Every lesson starts from the problem an idea solves.
 
 - **Relate**: each lesson opens with an everyday comparison and three places you have already met the idea.
 - **Animated**: step-through animations sit beside the ideas they explain. Play them or step by hand.
 - **Build**: every lesson adds one step to Linkbox, a bookmarks API you grow across the course.
-- **Ask AI**: an optional tutor that reads the lesson you have open. It uses your own API key.
+- **Ask AI**: an optional assistant that reads the lesson you have open. It uses your own API key.
 - **Yours**: progress is saved in your browser. No account, no tracking.
 
 ## Run it
@@ -63,7 +63,7 @@ animation is well formed and points at a real heading in its lesson.
 ## Credit
 
 Built by [Kushal Rana](https://kushalranaai.github.io/), part of
-[Learn in Public](https://kushalranaai.github.io/learn-in-public/). The credit strip at the bottom of every page
+[Kuna Learn](https://kushalranaai.github.io/kuna-learn/). The credit strip at the bottom of every page
 (`src/components/Credit.tsx`, details in `src/brand.ts`) also notes that the topic outline is referenced from the
 [Backend from first principles](https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) YouTube
 playlist. The lessons, examples and animations are original.

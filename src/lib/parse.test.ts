@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { headings, lessonLink, parseFrontMatter, plainText, sections, slugify } from "./parse";
+import { headings, lessonLink, lessonMeta, parseFrontMatter, plainText, sections, slugify } from "./parse";
 
 describe("parse", () => {
   it("reads front matter, keeping colons in values", () => {
@@ -35,5 +35,10 @@ describe("parse", () => {
     expect(lessonLink("27-capstone.html")).toBe("27-capstone");
     expect(lessonLink("02-http.html#cors")).toBe("02-http#cors");
     expect(lessonLink("https://example.com/a.html")).toBeNull();
+  });
+
+  it("counts prose words for reading time, leaving out fenced code", () => {
+    const md = "---\ntitle: T\n---\n\nOne two three.\n\n```js\nconst a = 1; const b = 2;\n```\n\nFour five.";
+    expect(lessonMeta("01-t.md", md).words).toBe(5);
   });
 });

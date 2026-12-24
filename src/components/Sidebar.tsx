@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Check, Search, Server, X } from "lucide-react";
 import { LESSONS, PARTS } from "../course";
 import { useDone } from "../progress";
+import { FAMILY, PATH } from "../brand";
 
 /** Progress as a small ring: the number in the middle, the arc around it. */
 export function Ring({ value, total, size = 44 }: { value: number; total: number; size?: number }) {
@@ -19,7 +20,7 @@ export function Ring({ value, total, size = 44 }: { value: number; total: number
   );
 }
 
-/** The course outline. A fixed column on wide screens, a drawer on small ones. */
+/** The path outline. A fixed column on wide screens, a drawer on small ones. */
 export function Sidebar({ open, onClose, onSearch }: { open: boolean; onClose: () => void; onSearch: () => void }) {
   const [done] = useDone();
   const { pathname } = useLocation();
@@ -34,15 +35,15 @@ export function Sidebar({ open, onClose, onSearch }: { open: boolean; onClose: (
   return (
     <>
       <div className={`scrim${open ? " is-open" : ""}`} onClick={onClose} aria-hidden="true" />
-      <aside className={`side${open ? " is-open" : ""}`} aria-label="Course outline">
+      <aside className={`side${open ? " is-open" : ""}`} aria-label="Path outline">
         <div className="side-head">
           <Link className="brand" to="/" onClick={onClose}>
             <span className="brand-mark">
               <Server size={16} />
             </span>
             <span>
-              <b>Backend</b>
-              <small>from first principles</small>
+              <b>{FAMILY.name}</b>
+              <small>{PATH}</small>
             </span>
           </Link>
           <button type="button" className="icon-btn side-close" onClick={onClose} aria-label="Close menu">

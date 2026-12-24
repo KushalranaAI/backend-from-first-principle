@@ -7,7 +7,7 @@ import { chatAi } from "../ai/chat";
 import { DEFAULT_MODELS, isConfigured, providerLabel, useAi, useAiActive, type AiSettings, type Provider } from "../ai/settings";
 import { chatSources, onSourcesChange, useChat } from "../chat/store";
 
-const FALLBACK_SUGGESTIONS = ["What will I be able to build after this course?", "Where should I start if I already know HTTP?", "Explain what a backend does with an everyday example"];
+const FALLBACK_SUGGESTIONS = ["What will I be able to build after this path?", "Where should I start if I already know HTTP?", "Explain what a backend does with an everyday example"];
 
 function useSources() {
   // Re-render when a screen registers or leaves; the list is rebuilt on every render so labels stay fresh.
@@ -59,9 +59,9 @@ function Setup({ onDone }: { onDone: () => void }) {
       <span className="tutor-setup-icon">
         <KeyRound size={18} />
       </span>
-      <h3>{configured ? "Tutor settings" : "Connect your AI key"}</h3>
+      <h3>{configured ? "AI settings" : "Connect your AI key"}</h3>
       <p>
-        The tutor reads the lesson you have open and answers questions about it. It uses your own API key, sent straight from this browser to the
+        Ask AI reads the lesson you have open and answers questions about it. It uses your own API key, sent straight from this browser to the
         provider you choose.
       </p>
 
@@ -160,7 +160,7 @@ function Message({ role, content, error }: { role: "user" | "assistant"; content
   );
 }
 
-/** The AI tutor: a panel docked beside the lesson that knows what is on screen. */
+/** Ask AI: a panel docked beside the lesson that knows what is on screen. */
 export function Tutor() {
   const { open, busy, messages } = useChat();
   const { setOpen, send, stop, clear } = useChat.getState();
@@ -197,13 +197,13 @@ export function Tutor() {
   };
 
   return (
-    <aside className="tutor" aria-label="AI tutor">
+    <aside className="tutor" aria-label="Ask AI">
       <header className="tutor-head">
         <span className="tutor-mark">
           <Sparkles size={15} />
         </span>
         <div>
-          <b>Tutor</b>
+          <b>Ask AI</b>
           <span>{sources.length ? `Reading: ${sources.map((s) => s.label).join(" · ")}` : "Ask about this page"}</span>
         </div>
         {active && messages.length > 0 && (
@@ -212,11 +212,11 @@ export function Tutor() {
           </button>
         )}
         {active && (
-          <button type="button" className="icon-btn" onClick={() => setSettings(!settings)} aria-label="Tutor settings" title="Tutor settings" aria-pressed={settings}>
+          <button type="button" className="icon-btn" onClick={() => setSettings(!settings)} aria-label="AI settings" title="AI settings" aria-pressed={settings}>
             <Settings2 size={16} />
           </button>
         )}
-        <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close tutor" title="Close (Esc)">
+        <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close Ask AI" title="Close (Esc)">
           <X size={17} />
         </button>
       </header>
@@ -238,7 +238,7 @@ export function Tutor() {
           <div className="tutor-body">
             {messages.length === 0 ? (
               <div className="tutor-intro">
-                <p>Ask anything about what you are reading. The tutor can explain it another way, give an example, or quiz you.</p>
+                <p>Ask anything about what you are reading. It can explain it another way, give an example, or quiz you.</p>
                 <div className="chips">
                   {(suggestions.length ? suggestions : FALLBACK_SUGGESTIONS).map((q) => (
                     <button type="button" key={q} onClick={() => submit(q)}>

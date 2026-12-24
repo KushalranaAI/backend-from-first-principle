@@ -1,3 +1,5 @@
+import { roadmapById } from "./design/roadmaps.js";
+
 /** Who built this, and where to find them. The credit strip on every page reads from here, so change it in one place. */
 export const BRAND = {
   name: "Kushal Rana",
@@ -12,10 +14,11 @@ export const BRAND = {
 
 export type BrandLinkId = (typeof BRAND.links)[number]["id"];
 
-/** The family of free roadmaps this course belongs to. */
-export const FAMILY = { name: "Learn in Public", hub: "https://kushalranaai.github.io/learn-in-public/" } as const;
+/** The family this path belongs to ("Kuna Learn"), and this path's name in it ("Backend"), from the shared registry. */
+export { FAMILY } from "./design/roadmaps.js";
+export const PATH = roadmapById("backend")!.name;
 
-/** The course follows the topic order of this playlist. It is credited once, in the credit strip. */
+/** The path follows the topic order of this playlist. It is credited once, in the credit strip. */
 export const REFERENCE = {
   label: "Backend from first principles",
   href: "https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1",

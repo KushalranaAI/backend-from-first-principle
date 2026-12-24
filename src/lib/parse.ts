@@ -89,7 +89,7 @@ export function lessonMeta(file: string, text: string): LessonMeta {
     title: meta.title ?? slug,
     part: meta.part ?? "",
     summary: meta.summary ?? "",
-    words: (body.match(/\w+/g) ?? []).length,
+    words: body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length, // prose only: fenced code is not read at reading speed
     headings: headings(body),
   };
 }

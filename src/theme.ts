@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 type Theme = "light" | "dark";
 const KEY = "bfp:theme";
 
-const system = (): Theme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const system = (): Theme => "light"; // day is the default in every Kuna Learn path; night is the learner's choice
 
 function stored(): Theme | null {
   try {
@@ -15,7 +15,7 @@ function stored(): Theme | null {
 }
 
 /**
- * Follows the system until the learner picks a theme; the choice is remembered in this browser.
+ * Day until the learner picks a theme; the choice is remembered in this browser.
  * The shared tokens (design/tokens.css) switch on <html data-theme>, so it is always set to an explicit value.
  */
 export function applyStoredTheme() {

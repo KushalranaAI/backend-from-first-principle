@@ -5,7 +5,7 @@ import type { BoxesData, FlowData, Kind, Scene } from "../extras";
 import { characterSvg } from "../design/world.js";
 
 const STEP_MS = 2800;
-/** Req, the request: the thing that travels between the actors. */
+/** The path marker: the request that travels between the actors. */
 const REQ = { __html: characterSvg("req", { mini: true, size: 22 }) };
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -94,9 +94,6 @@ function Player(props: {
 
       <kr-guide
         className="kr-host flow-caption"
-        name="req"
-        size={56}
-        mood={cap.kind === "err" ? "oops" : cap.kind === "res" ? "happy" : "idle"}
         tone={cap.kind === "err" ? "bad" : cap.kind === "res" ? "good" : undefined}
         aria-live={playing ? "off" : "polite"}
       >

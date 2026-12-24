@@ -5,6 +5,7 @@ import { LESSONS, PARTS, readMinutes } from "../course";
 import { COURSE_FLOW } from "../extras";
 import { useDone } from "../progress";
 import { useChat, useChatSource } from "../chat/store";
+import { FAMILY, PATH } from "../brand";
 import { Flow } from "../components/Scene";
 import { Ring } from "../components/Sidebar";
 import type { Place } from "../design/world.js";
@@ -12,7 +13,7 @@ import type { Place } from "../design/world.js";
 const readingHours = Math.round(LESSONS.reduce((s, l) => s + readMinutes(l), 0) / 60);
 
 const BLURBS: Record<string, string> = {
-  Orientation: "What a backend is, why it exists, and how to study this course.",
+  Orientation: "What a backend is, why it exists, and how to study this path.",
   "The request": "Everything between a byte arriving and your code running.",
   Data: "Storing, caching, searching and processing data in the background.",
   Production: "Keeping a service correct, debuggable and safe once real people use it.",
@@ -26,8 +27,8 @@ const METHOD = [
   { icon: Waypoints, title: "See it move", text: "Animations beside each idea. Play them, or step through at your own pace." },
   { icon: BookOpen, title: "Understand", text: "The problem first, then the idea, then the tools that package it." },
   { icon: TerminalSquare, title: "Try it", text: "Commands to run and things to break on purpose." },
-  { icon: Hammer, title: "Build", text: "One more step of Linkbox, a bookmarks API you grow all course." },
-  { icon: CircleHelp, title: "Check", text: "Questions with hidden answers. The tutor can quiz you further." },
+  { icon: Hammer, title: "Build", text: "One more step of Linkbox, a bookmarks API you grow across the path." },
+  { icon: CircleHelp, title: "Check", text: "Questions with hidden answers. Ask AI can quiz you further." },
 ];
 
 export function Home() {
@@ -46,13 +47,13 @@ export function Home() {
   }));
 
   useEffect(() => {
-    document.title = "Backend from first principles";
+    document.title = `${FAMILY.name} · ${PATH}`;
     window.scrollTo(0, 0);
   }, []);
 
   useChatSource("course", {
-    label: "Course overview",
-    suggestions: ["What will I be able to build after this course?", "I already know HTTP and SQL. Where should I start?", "Plan my first two weeks at 6 hours a week"],
+    label: "Path overview",
+    suggestions: ["What will I be able to build after this path?", "I already know HTTP and SQL. Where should I start?", "Plan my first two weeks at 6 hours a week"],
     build: () => ({
       outline: PARTS.map((p) => ({ part: p.title, lessons: p.lessons.map((l) => `${l.num} ${l.title}: ${l.summary}`) })),
       finished: LESSONS.filter((l) => done[l.slug]).map((l) => l.num),
@@ -65,23 +66,23 @@ export function Home() {
       <section className="hero">
         <div className="hero-text">
           <p className="eyebrow">
-            {LESSONS.length} lessons · animated throughout · about {readingHours} hours of reading
+            {FAMILY.name} · {PATH}
           </p>
           <h1>
             Backend, from <em>first principles</em>
           </h1>
           <p className="lede">
             Learn how servers actually work, starting from the problem each idea solves. You begin with one HTTP request and finish with a service you could
-            run in production.
+            run in production. {LESSONS.length} lessons, about {readingHours} hours of reading.
           </p>
           <div className="hero-actions">
             <Link className="btn primary is-primary is-large" to={`/${next.slug}`}>
-              {count ? `Continue: ${next.title}` : "Start the course"}
+              {count ? `Continue: ${next.title}` : "Start the path"}
               <ArrowRight size={17} />
             </Link>
             <button type="button" className="btn is-large" onClick={() => useChat.getState().setOpen(true)}>
               <Sparkles size={16} />
-              Ask the tutor
+              Ask AI
             </button>
           </div>
           <div className="hero-progress">
@@ -94,7 +95,7 @@ export function Home() {
             </p>
           </div>
         </div>
-        <Flow data={COURSE_FLOW} heading="The whole course in one request" />
+        <Flow data={COURSE_FLOW} heading="The whole path in one request" />
       </section>
 
       <kr-world

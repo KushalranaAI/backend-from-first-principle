@@ -1,8 +1,8 @@
-/* Backend from first principles.
-   Colours, type and shape come from design/tokens.css (the Lantern design system, shared by every Learn in Public
-   roadmap); design/lantern.css, loaded last, gives the shared class names their shape. An application: outline on
-   the left, lesson in the middle, tutor on the right. Layout adapts with container queries, so it also reflows
-   when the tutor panel opens. */
+/* Kuna Learn · Backend.
+   Colours, type and shape come from design/tokens.css (the design system shared by every Kuna Learn path);
+   design/lantern.css, loaded last, gives the shared class names their shape. An application: outline on
+   the left, lesson in the middle, Ask AI on the right. Layout adapts with container queries, so it also reflows
+   when the Ask AI panel opens. */
 @import "./design/tokens.css";
 
 :root {
@@ -16,8 +16,7 @@
   --err: var(--bad);
   --err-soft: color-mix(in srgb, var(--bad) 14%, transparent);
 
-  /* Inter and JetBrains Mono are not installed here, so reading text stays Geist */
-  --font: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* --font (Inter) comes from tokens.css. JetBrains Mono is not installed here, so code stays Geist Mono */
   --sans: var(--font);
   --mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
@@ -130,7 +129,7 @@ header.bar { /* `header`: lantern.css has a `.bar` (meter track) rule that would
 .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); }
 .brand b { display: block; font: 650 1rem/1.15 var(--display); letter-spacing: -0.01em; }
-.brand small { display: block; font: 400 0.75rem/1.2 var(--sans); color: var(--muted); }
+.brand small { display: block; font: 500 0.75rem/1.2 var(--sans); color: var(--muted); }
 .side-close { display: none; }
 
 .side-search {
@@ -188,14 +187,13 @@ header.bar { /* `header`: lantern.css has a `.bar` (meter track) rule that would
 .toc a.is-on { color: var(--text); border-left-color: var(--accent); }
 
 .lesson-head { margin-bottom: 2rem; }
-.lesson-head h1, .home h1 { font: 560 clamp(2.1rem, 6cqi, 3.1rem)/1.08 var(--display); letter-spacing: -0.02em; margin: 0.6rem 0 0.7rem; }
+.lesson-head h1, .home h1 { font: 650 clamp(2.1rem, 6cqi, 3.1rem)/1.08 var(--display); letter-spacing: -0.02em; margin: 0.6rem 0 0.7rem; }
 .lesson-summary { font-size: 1.125rem; line-height: 1.5; color: var(--muted); max-width: 38rem; }
 .lesson-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1.1rem; font-size: 0.8125rem; color: var(--muted); }
 .lesson-meta li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .lesson-meta .is-done { color: var(--res); font-weight: 550; }
 
-/* prose: the lesson's own Markdown */
-.prose { font-size: 1.0625rem; line-height: 1.7; }
+/* prose: the lesson's own Markdown. Font size, line height, colour and line length come from design/lantern.css */
 .prose.lead { font-size: 1.1875rem; line-height: 1.6; }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 { font: 600 1.5rem/1.25 var(--display); letter-spacing: -0.015em; margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--rule); }
@@ -249,7 +247,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 /* ---------- relate ---------- */
 .relate { margin: 2.25rem 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); overflow: hidden; container-type: inline-size; }
 .relate-story { padding: 1.5rem 1.5rem 1.25rem; }
-.relate-story h2 { font: 560 1.75rem/1.15 var(--display); letter-spacing: -0.015em; margin: 0.45rem 0 0.6rem; }
+.relate-story h2 { font: 650 1.75rem/1.15 var(--display); letter-spacing: -0.015em; margin: 0.45rem 0 0.6rem; }
 .relate-story p:last-child { font-size: 1.0313rem; line-height: 1.65; }
 .relate-map { border-top: 1px solid var(--rule); padding: 0.5rem 1.5rem 0.9rem; }
 .relate-map > div { display: grid; grid-template-columns: minmax(0, 1fr) 1rem minmax(0, 1.15fr); gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px dashed var(--rule); font-size: 0.9063rem; line-height: 1.4; }
@@ -293,7 +291,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 @keyframes seg-in { from { opacity: 0; } }
 .flow-stop { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--bg); border: 2px solid var(--rule-strong); transition: border-color 0.3s; }
 .flow-stop.is-on { border-color: var(--text); }
-/* the thing that travels is Req (design/characters.js); the halo keeps the request / response / error colour */
+/* the thing that travels is the path marker (design/characters.js); the halo keeps the request / response / error colour */
 .flow-dot { position: absolute; top: 50%; left: var(--to); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: color-mix(in srgb, currentColor 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 24%, transparent); animation: travel 0.8s var(--ease) both; }
 .flow-dot svg { display: block; }
 .flow-dot.is-self { animation: pulse 0.9s var(--ease) both; }
@@ -314,7 +312,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 .is-res { color: var(--res); }
 .is-err { color: var(--err); }
 
-/* Req says what just happened (<kr-guide>), so the bubble is the box */
+/* a plain caption says what just happened (<kr-guide>), so the note is the box */
 .flow .flow-caption { margin: 0.4rem 0 0; }
 .flow-caption::part(bubble) { flex: 1; min-height: 5.6rem; margin-bottom: 8px; }
 .flow-say { animation: caption-in 0.35s var(--ease); }
@@ -386,7 +384,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 .hero .flow { margin: 0; box-shadow: var(--shadow); }
 
 .method, .path { margin-top: 5rem; }
-.method h2, .path h2 { font: 560 clamp(1.6rem, 4cqi, 2.1rem)/1.15 var(--display); letter-spacing: -0.015em; margin: 0.5rem 0 1.5rem; }
+.method h2, .path h2 { font: 650 clamp(1.6rem, 4cqi, 2.1rem)/1.15 var(--display); letter-spacing: -0.015em; margin: 0.5rem 0 1.5rem; }
 .method ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.75rem; }
 .method li { padding: 1.1rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); transition: border-color 0.2s, transform 0.25s var(--ease); }
 .method li:hover { border-color: var(--rule-strong); transform: translateY(-2px); }
@@ -399,7 +397,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
 @container page (min-width: 58rem) { .parts { display: block; columns: 2; column-gap: 1rem; } .part { break-inside: avoid; margin-bottom: 1rem; } }
 .part { border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .part header { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1.15rem 1.25rem 0.9rem; }
-.part-n { font: 560 1.75rem/1 var(--display); color: var(--accent); min-width: 1.2rem; }
+.part-n { font: 650 1.75rem/1 var(--display); color: var(--accent); min-width: 1.2rem; }
 .part header div { flex: 1; min-width: 0; }
 .part h3 { font: 600 1.0625rem/1.3 var(--sans); letter-spacing: -0.01em; }
 .part header p { font-size: 0.875rem; color: var(--muted); margin-top: 0.15rem; }
@@ -422,7 +420,7 @@ details > :not(summary) { margin: 0.8rem 1rem; }
   }
 }
 
-/* ---------- tutor ---------- */
+/* ---------- Ask AI ---------- */
 .tutor { display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--rule); z-index: 40; position: fixed; top: 0; right: 0; bottom: 0; width: min(var(--tutor-w), 100vw); box-shadow: -12px 0 40px rgb(0 0 0 / 0.12); animation: tutor-in 0.26s var(--ease); }
 @keyframes tutor-in { from { transform: translateX(24px); opacity: 0; } }
 .tutor-head { display: flex; align-items: center; gap: 0.6rem; height: var(--bar-h); padding: 0 0.5rem 0 1rem; border-bottom: 1px solid var(--rule); flex: none; }
@@ -520,7 +518,6 @@ details > :not(summary) { margin: 0.8rem 1rem; }
   .bar .ask { width: 2.5rem; height: 2.5rem; padding: 0; }
   .lesson-layout { padding-top: 1.75rem; }
   .home { padding-top: 1.75rem; }
-  .prose { font-size: 1rem; }
   .prose.lead { font-size: 1.0938rem; }
   .relate-story, .relate-uses { padding-left: 1.1rem; padding-right: 1.1rem; }
   .relate-map { padding-left: 1.1rem; padding-right: 1.1rem; }

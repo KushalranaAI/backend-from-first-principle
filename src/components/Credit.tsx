@@ -33,7 +33,7 @@ export function Credit() {
         </a>
         {" · "}
         <span className="credit-wide">Part of </span>
-        <a href={FAMILY.hub} target="_blank" rel="noopener noreferrer" title={`${FAMILY.name}: every roadmap by ${BRAND.name}`}>
+        <a href={FAMILY.hub} target="_blank" rel="noopener noreferrer" title={`${FAMILY.name}: every path by ${BRAND.name}`}>
           {FAMILY.name}
         </a>
         <span className="credit-ref">

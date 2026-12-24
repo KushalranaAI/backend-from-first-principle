@@ -38,7 +38,7 @@ type Props = {
   tasks?: { ticks: Record<string, number>; toggle: (id: string, on: boolean) => void };
   /** Distinguishes checkboxes when one lesson is rendered as several Markdown pieces. */
   taskKey?: string;
-  /** Adds an "Explain" button to code blocks that hands the code to the tutor. */
+  /** Adds an "Explain" button to code blocks that hands the code to Ask AI. */
   onExplain?: (code: string) => void;
 };
 

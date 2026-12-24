@@ -23,7 +23,7 @@ export function App() {
   const [done] = useDone();
   const next = LESSONS.find((l) => !done[l.slug]);
 
-  // Ctrl/⌘+K or "/" opens search; Ctrl/⌘+J opens the tutor.
+  // Ctrl/⌘+K or "/" opens search; Ctrl/⌘+J opens Ask AI.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement).closest?.("input, textarea, [contenteditable]");
@@ -61,7 +61,7 @@ export function App() {
 
       <div className="main">
         <header className="bar">
-          <button type="button" className="icon-btn bar-menu" onClick={() => setMenu(true)} aria-label="Open course outline">
+          <button type="button" className="icon-btn bar-menu" onClick={() => setMenu(true)} aria-label="Open path outline">
             <Menu size={19} />
           </button>
           <p className="crumb">

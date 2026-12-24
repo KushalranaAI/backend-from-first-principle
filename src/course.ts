@@ -6,8 +6,8 @@ export const LESSONS: LessonMeta[] = lessons;
 
 export const bySlug = new Map(LESSONS.map((l, i) => [l.slug, { lesson: l, index: i }]));
 
-/** Reading time in minutes, at a careful 220 words a minute. */
-export const readMinutes = (l: LessonMeta) => Math.max(1, Math.round(l.words / 220));
+/** Reading time in minutes at 220 words a minute, rounded up, at least 1. `words` leaves out fenced code. */
+export const readMinutes = (l: Pick<LessonMeta, "words">) => Math.max(1, Math.ceil(l.words / 220));
 
 export const PARTS: { title: string; lessons: LessonMeta[] }[] = [];
 for (const l of LESSONS) {

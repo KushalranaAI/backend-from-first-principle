@@ -11,6 +11,7 @@ import { Markdown, scrollToId } from "../components/Markdown";
 import { Relate } from "../components/Relate";
 import { Flow, SceneView } from "../components/Scene";
 import { cuesFromMarkdown } from "../design/world.js";
+import { FAMILY, PATH } from "../brand";
 
 export function Lesson() {
   const { slug = "" } = useParams();
@@ -30,7 +31,7 @@ export function Lesson() {
     let live = true;
     setData(cached(slug));
     load(slug).then((d) => live && setData(d));
-    document.title = `${entry.lesson.title} · Backend from first principles`;
+    document.title = `${entry.lesson.title} · ${FAMILY.name} ${PATH}`;
     return () => {
       live = false;
     };
@@ -130,7 +131,7 @@ export function Lesson() {
             </ul>
           </header>
 
-          <kr-guide className="kr-announce" name="pip" say="Read this one so you can explain it. At the end I'll ask you to tell it back to me, before you see the key points." />
+          <kr-guide className="kr-announce" />
 
           {!data ? (
             <p className="muted">Loading…</p>
